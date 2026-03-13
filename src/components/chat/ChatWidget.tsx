@@ -58,6 +58,7 @@ export default function ChatWidget({
             messages={chat.messages}
             streamingContent={chat.streamingContent}
             isStreaming={chat.isStreaming}
+            isWaitingForResponse={chat.isWaitingForResponse}
             connectionStatus={chat.connectionStatus}
             escalation={chat.escalation}
             escalationAgentName={chat.escalationAgentName}

@@ -19,12 +19,14 @@ export function useChat({ websiteId, apiKey }: UseChatOptions) {
     messages,
     streamingContent,
     isStreaming,
+    isWaitingForResponse,
     connectionStatus,
     escalation,
     escalationAgentName,
     error,
     setConversationId,
     addMessage,
+    setWaitingForResponse,
     setError,
     reset,
   } = useChatStore();
@@ -72,8 +74,10 @@ export function useChat({ websiteId, apiKey }: UseChatOptions) {
           }
         }
 
+        setWaitingForResponse(true);
         socketSendMessage(convId, trimmed);
       } catch (err) {
+        setWaitingForResponse(false);
         setError(
           err instanceof Error ? err.message : "Failed to send message"
         );
@@ -86,6 +90,7 @@ export function useChat({ websiteId, apiKey }: UseChatOptions) {
       joinConversation,
       socketSendMessage,
       websiteId,
+      setWaitingForResponse,
       setError,
     ]
   );
@@ -98,6 +103,7 @@ export function useChat({ websiteId, apiKey }: UseChatOptions) {
     messages,
     streamingContent,
     isStreaming,
+    isWaitingForResponse,
     connectionStatus,
     escalation,
     escalationAgentName,

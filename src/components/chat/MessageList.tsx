@@ -10,6 +10,7 @@ interface MessageListProps {
   messages: Message[];
   streamingContent: string;
   isStreaming: boolean;
+  isWaitingForResponse: boolean;
   welcomeMessage: string;
 }
 
@@ -17,13 +18,14 @@ export default function MessageList({
   messages,
   streamingContent,
   isStreaming,
+  isWaitingForResponse,
   welcomeMessage,
 }: MessageListProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, streamingContent, isStreaming]);
+  }, [messages, streamingContent, isStreaming, isWaitingForResponse]);
 
   return (
     <div className="chat-scrollbar flex-1 overflow-y-auto py-4">
@@ -39,7 +41,7 @@ export default function MessageList({
         <MessageBubble key={msg.id} message={msg} />
       ))}
 
-      {isStreaming && !streamingContent && <TypingIndicator />}
+      {(isWaitingForResponse || (isStreaming && !streamingContent)) && <TypingIndicator />}
       {isStreaming && streamingContent && (
         <StreamingMessage content={streamingContent} />
       )}

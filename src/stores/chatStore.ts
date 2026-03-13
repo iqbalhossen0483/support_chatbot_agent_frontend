@@ -12,6 +12,7 @@ interface ChatState {
   messages: Message[];
   streamingContent: string;
   isStreaming: boolean;
+  isWaitingForResponse: boolean;
   connectionStatus: ConnectionStatus;
   escalation: EscalationState;
   escalationAgentName: string | null;
@@ -25,6 +26,7 @@ interface ChatState {
   setPendingMetadata: (meta: { confidenceScore: number; sources: Source[] }) => void;
   finalizeStream: (messageId: string) => void;
   setStreaming: (streaming: boolean) => void;
+  setWaitingForResponse: (waiting: boolean) => void;
   setConnectionStatus: (status: ConnectionStatus) => void;
   setEscalation: (state: EscalationState, agentName?: string) => void;
   setError: (error: string | null) => void;
@@ -36,6 +38,7 @@ const initialState = {
   messages: [],
   streamingContent: "",
   isStreaming: false,
+  isWaitingForResponse: false,
   connectionStatus: ConnectionStatus.Disconnected,
   escalation: EscalationState.None,
   escalationAgentName: null,
@@ -57,6 +60,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     set((state) => ({
       streamingContent: state.streamingContent + token,
       isStreaming: true,
+      isWaitingForResponse: false,
     })),
 
   setPendingMetadata: (meta) => set({ pendingMetadata: meta }),
@@ -75,11 +79,14 @@ export const useChatStore = create<ChatState>((set, get) => ({
       messages: [...state.messages, assistantMessage],
       streamingContent: "",
       isStreaming: false,
+      isWaitingForResponse: false,
       pendingMetadata: null,
     }));
   },
 
   setStreaming: (streaming) => set({ isStreaming: streaming }),
+
+  setWaitingForResponse: (waiting) => set({ isWaitingForResponse: waiting }),
 
   setConnectionStatus: (status) => set({ connectionStatus: status }),
 

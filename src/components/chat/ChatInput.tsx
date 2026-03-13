@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useRef, type KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
+import { useRef, useState, type KeyboardEvent } from "react";
 
 interface ChatInputProps {
   onSend: (content: string) => void;
@@ -50,7 +50,7 @@ export default function ChatInput({ onSend, disabled }: ChatInputProps) {
           placeholder="Type a message..."
           disabled={disabled}
           rows={1}
-          className="flex-1 resize-none rounded-lg border border-chat-border bg-white px-3 py-2 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-chat-primary disabled:opacity-50"
+          className="flex-1 resize-none rounded-lg border border-chat-border bg-white px-3 py-2 text-sm text-black outline-none transition-colors placeholder:text-gray-400 focus:border-chat-primary disabled:opacity-50"
         />
         <button
           onClick={handleSend}
@@ -59,7 +59,7 @@ export default function ChatInput({ onSend, disabled }: ChatInputProps) {
             "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors",
             value.trim() && !disabled
               ? "bg-chat-primary text-white hover:bg-chat-primary-hover"
-              : "bg-gray-100 text-gray-400"
+              : "bg-gray-100 text-gray-400",
           )}
         >
           <svg

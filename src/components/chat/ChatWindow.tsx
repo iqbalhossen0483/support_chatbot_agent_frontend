@@ -1,15 +1,16 @@
 "use client";
 
-import { ConnectionStatus, EscalationState } from "@/types/chat.types";
 import { cn } from "@/lib/utils";
-import MessageList from "./MessageList";
+import { ConnectionStatus, EscalationState } from "@/types/chat.types";
 import ChatInput from "./ChatInput";
 import EscalationBanner from "./EscalationBanner";
+import MessageList from "./MessageList";
 
 interface ChatWindowProps {
   messages: ReturnType<typeof import("@/hooks/useChat").useChat>["messages"];
   streamingContent: string;
   isStreaming: boolean;
+  isWaitingForResponse: boolean;
   connectionStatus: ConnectionStatus;
   escalation: EscalationState;
   escalationAgentName: string | null;
@@ -24,6 +25,7 @@ export default function ChatWindow({
   messages,
   streamingContent,
   isStreaming,
+  isWaitingForResponse,
   connectionStatus,
   escalation,
   escalationAgentName,
@@ -34,14 +36,16 @@ export default function ChatWindow({
   onNewChat,
 }: ChatWindowProps) {
   const isInputDisabled =
-    isStreaming || escalation === EscalationState.Resolved;
+    isStreaming ||
+    isWaitingForResponse ||
+    escalation === EscalationState.Resolved;
 
   return (
     <div
       className={cn(
         "flex flex-col overflow-hidden rounded-2xl bg-white shadow-2xl",
-        "h-[520px] w-[380px]",
-        "max-[480px]:fixed max-[480px]:inset-0 max-[480px]:h-full max-[480px]:w-full max-[480px]:rounded-none"
+        "h-130 w-95",
+        "max-[480px]:fixed max-[480px]:inset-0 max-[480px]:h-full max-[480px]:w-full max-[480px]:rounded-none",
       )}
     >
       {/* Header */}
@@ -61,16 +65,16 @@ export default function ChatWindow({
                   connectionStatus === ConnectionStatus.Connected
                     ? "bg-green-400"
                     : connectionStatus === ConnectionStatus.Connecting
-                    ? "bg-yellow-400"
-                    : "bg-red-400"
+                      ? "bg-yellow-400"
+                      : "bg-red-400",
                 )}
               />
               <span className="text-[10px] opacity-80">
                 {connectionStatus === ConnectionStatus.Connected
                   ? "Online"
                   : connectionStatus === ConnectionStatus.Connecting
-                  ? "Connecting..."
-                  : "Offline"}
+                    ? "Connecting..."
+                    : "Offline"}
               </span>
             </div>
           </div>
@@ -112,6 +116,7 @@ export default function ChatWindow({
         messages={messages}
         streamingContent={streamingContent}
         isStreaming={isStreaming}
+        isWaitingForResponse={isWaitingForResponse}
         welcomeMessage={welcomeMessage}
       />
 
