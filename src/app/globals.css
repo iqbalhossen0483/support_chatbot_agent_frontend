@@ -3,11 +3,35 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --chat-primary: #6366f1;
+  --chat-primary-hover: #4f46e5;
+  --chat-primary-light: #eef2ff;
+  --chat-agent: #3b82f6;
+  --chat-agent-light: #eff6ff;
+  --chat-system: #6b7280;
+  --chat-system-light: #f9fafb;
+  --chat-bubble-user: var(--chat-primary);
+  --chat-bubble-assistant: #f3f4f6;
+  --chat-border: #e5e7eb;
+  --chat-input-bg: #ffffff;
+  --chat-header-bg: var(--chat-primary);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-chat-primary: var(--chat-primary);
+  --color-chat-primary-hover: var(--chat-primary-hover);
+  --color-chat-primary-light: var(--chat-primary-light);
+  --color-chat-agent: var(--chat-agent);
+  --color-chat-agent-light: var(--chat-agent-light);
+  --color-chat-system: var(--chat-system);
+  --color-chat-system-light: var(--chat-system-light);
+  --color-chat-bubble-user: var(--chat-bubble-user);
+  --color-chat-bubble-assistant: var(--chat-bubble-assistant);
+  --color-chat-border: var(--chat-border);
+  --color-chat-input-bg: var(--chat-input-bg);
+  --color-chat-header-bg: var(--chat-header-bg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -23,4 +47,60 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Scrollbar styling for chat */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Typing indicator animation */
+@keyframes bounce-dot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-6px);
+  }
+}
+
+.typing-dot {
+  animation: bounce-dot 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Blinking cursor for streaming */
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.streaming-cursor::after {
+  content: "▊";
+  animation: blink 1s step-end infinite;
+  color: var(--chat-primary);
 }
